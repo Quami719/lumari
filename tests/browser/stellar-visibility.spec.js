@@ -17,7 +17,15 @@ test('stellar visibility at overview and close range preserves bounded cores in 
    }disposeAtlasScene(cache);
   }renderer.dispose();host.remove();return captures;
  },await runtimeImportURL(page,'/src/Atlas.jsx','/three.js'));
- for(const capture of captures){expect(capture.coreRadius).toBeLessThanOrEqual(9.00001);expect(capture.haloRadius).toBeLessThanOrEqual(22.00001);await writeFile(test.info().outputPath(capture.name+'.png'),Buffer.from(capture.image.split(',')[1],'base64'));delete capture.image;}
+ for(const capture of captures){
+  // The fixture has recent activity even between twinkles. Selection
+  // uses the baseline halo cap instead of the Enhanced activity cap.
+  const haloLimit=capture.name.endsWith('-selected')?22:29.7;
+  expect(capture.coreRadius,capture.name).toBeLessThanOrEqual(9.00001);
+  expect(capture.haloRadius,capture.name).toBeLessThanOrEqual(haloLimit+.00001);
+  await writeFile(test.info().outputPath(capture.name+'.png'),Buffer.from(capture.image.split(',')[1],'base64'));
+  delete capture.image;
+ }
  // Check actual halo pixels away from the already-white/dark core. A
  // mathematically nonzero opacity alone did not catch the former invisibility.
  for(const theme of ['dark','light']){
@@ -25,7 +33,9 @@ test('stellar visibility at overview and close range preserves bounded cores in 
   const a=await sharp(test.info().outputPath(rest.name+'.png')).removeAlpha().raw().toBuffer({resolveWithObject:true}),b=await sharp(test.info().outputPath(peak.name+'.png')).removeAlpha().raw().toBuffer();
   const inner=Math.max(peak.coreRadius+1,peak.haloRadius*.4),outer=peak.haloRadius*.85;let total=0,count=0;
   for(let y=Math.floor(peak.y-outer);y<=Math.ceil(peak.y+outer);y++)for(let x=Math.floor(peak.x-outer);x<=Math.ceil(peak.x+outer);x++){
-   const radius=Math.hypot(x-peak.x,y-peak.y);if(radius<inner||radius>outer)continue;const offset=(y*a.info.width+x)*3;total+=Math.abs(a.data[offset]-b[offset]);count++;
+   const dx=Math.abs(x-peak.x),dy=Math.abs(y-peak.y),radius=Math.hypot(dx,dy);
+   if(radius<inner||radius>outer||dx<3||dy<3)continue;
+   const offset=(y*a.info.width+x)*3;total+=Math.abs(a.data[offset]-b[offset]);count++;
   }
   peak.haloPixelChange=total/count;expect(peak.haloPixelChange).toBeGreaterThan(1);
  }

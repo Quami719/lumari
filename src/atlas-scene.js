@@ -148,12 +148,19 @@ export function updateStellarAppearance(cache,camera,height,sceneScale=1,now=Dat
   node.sprite.material.map=dark?cache.glow:cache.ink;node.sprite.material.color.setHex(dark?(chosen?0xfff4df:0xffffff):0x17191b);if(preferences.chromaticAffinity&&pulse>0){const tint=labToSrgb(dark?node.chroma.lab:[.26,node.chroma.lab[1],node.chroma.lab[2]]),amount=Math.min(.6,pulse*node.chroma.confidence*.6);if(dark)node.sprite.material.color.lerp(new THREE.Color().setRGB(...tint,THREE.SRGBColorSpace),amount);else node.sprite.material.color.setRGB(...tint,THREE.SRGBColorSpace);}
   node.sprite.visible=visible&&state.haloOpacity>.001;node.sprite.scale.setScalar(state.haloWorldDiameter);node.sprite.material.opacity=state.haloOpacity;
   if(visible&&bright&&!chosen&&pulse>0){
-   const distant=distantStellarTreatment(distance,sceneScale,config),visibility=distanceAppearance({distance,depth,height,fov:camera.fov,worldRadius:appearance.radius,sceneScale},config).visibility;
-   const novaOpacity=Math.min(1,config.novaOpacity*config.novaBrightness*pulse*distant.nova*Math.sqrt(visibility)*(signal?.intensity||0)*(signal?.densityScale||0));
+   const distanceBlend=distantStellarTreatment(distance,sceneScale,config).nova;
+   const visibility=Math.sqrt(distanceAppearance({distance,depth,height,fov:camera.fov,worldRadius:appearance.radius,sceneScale},config).visibility);
+   const rays=config.notificationRays;
+   const rayStrength=rays?rays.nearOpacityFactor+(1-rays.nearOpacityFactor)*distanceBlend:distanceBlend;
+   const novaOpacity=Math.min(1,config.novaOpacity*config.novaBrightness*pulse*rayStrength*visibility*(signal?.intensity||0)*(signal?.densityScale||0));
    if(novaOpacity>.001){
     let sprite=cache.novaSprites[novaCount];if(!sprite){sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:cache.nova,transparent:true,depthWrite:false}));cache.novaSprites.push(sprite);if(!cache.useBatch)cache.scene.add(sprite);}
-    const pixelsPerWorld=height/(2*Math.tan(camera.fov*Math.PI/360)*depth),radius=config.novaRadiusPx*(.65+.35*Math.sqrt(visibility));
-    sprite.position.copy(node.sphere.position);sprite.scale.setScalar(2*radius/pixelsPerWorld);sprite.material.color.setHex(dark?0xf2f3f5:0x17191b);sprite.material.opacity=novaOpacity;sprite.visible=true;sprite.userData.sparkId=node.label.id;novaCount++;
+    const radius=rays
+     ?Math.max(state.coreRadiusPx+rays.coreClearancePx,rays.nearRadiusPx+(rays.overviewRadiusPx-rays.nearRadiusPx)*distanceBlend)
+     :config.novaRadiusPx*(.65+.35*visibility);
+    const pixelsPerWorld=height/(2*Math.tan(camera.fov*Math.PI/360)*depth);
+    const color=dark?(rays?.nightSkyColor??0xf2f3f5):0x17191b;
+    sprite.position.copy(node.sphere.position);sprite.scale.setScalar(2*radius/pixelsPerWorld);sprite.material.color.setHex(color);sprite.material.opacity=novaOpacity;sprite.visible=true;sprite.userData.sparkId=node.label.id;novaCount++;
    }
   }
  }

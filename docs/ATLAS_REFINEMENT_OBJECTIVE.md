@@ -454,8 +454,8 @@ Adjust recurrence according to the following initial schedule:
 | Time since Chart or Rediscovery | Recurrence interval |
 |---|---:|
 | Immediately after eligible activity | Immediate pulse when visible |
-| First hour | 10–16 seconds |
-| 1–6 hours | 16–24 seconds |
+| First hour | 5–8 seconds |
+| 1–6 hours | 16–24 seconds, with a smooth transition during the first 15 minutes of this band |
 | 6–24 hours | 24–38 seconds |
 | 24–48 hours | 38–65 seconds |
 | 48–72 hours | 65–120 seconds |
