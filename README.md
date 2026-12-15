@@ -2,7 +2,7 @@
 
 A quiet, local-first place for thoughts, images and websites. Explore automatic relationships in a persistent three-dimensional constellation or an editorial Garden. No account, required cloud service, analytics or passive browsing collection.
 
-[Lumari website](https://quami719.github.io/personal-garden/) · [Source](https://github.com/Quami719/personal-garden)
+[Lumari website](https://quami719.github.io/lumari/) · [Source](https://github.com/Quami719/lumari)
 
 The public introduction and the local-first app share this repository. See [ACCEPTANCE.md](./ACCEPTANCE.md) for deployment evidence, measured results and separate model/native review gates.
 
@@ -12,7 +12,7 @@ Some things stay with you before you know why: a line from a poem, the light in 
 
 Meaning grows through attention. The Atlas offers an expansive space to explore; the Garden brings the same collection into a deliberate composition. Your collection begins private and stays on your device, leaving room to be entirely yourself.
 
-[Explore the interactive sample](https://quami719.github.io/personal-garden/#explore) or [open Lumari](https://quami719.github.io/personal-garden/?app=1). The public sample uses forty built-in illustrative Sparks in memory. It never opens collection storage, saves visits or installs models, and cannot replace an existing collection.
+[Explore the interactive sample](https://quami719.github.io/lumari/#explore) or [open Lumari](https://quami719.github.io/lumari/?app=1). The public sample uses forty built-in illustrative Sparks in memory. It never opens collection storage, saves visits or installs models, and cannot replace an existing collection.
 
 ## Run and review
 

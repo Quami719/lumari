@@ -19,6 +19,6 @@ test('chart protocol rejects protected pages, unsafe URLs, empty selections and 
  const safe=validateChart(chart({title:'<script>alert(1)</script>',unknown:'ignored'}));assert.equal(safe.unknown,undefined);assert.equal(safe.title,'<script>alert(1)</script>');
 });
 test('bridge origins and application paths are exact, not lookalikes or sibling repositories',()=>{
- const allowed=['https://quami719.github.io/personal-garden/','http://127.0.0.1:5173/'];assert.equal(allowedLumariURL(allowed[0],allowed),true);assert.equal(allowedLumariURL(allowed[0]+'?view=gallery',allowed),true);
- for(const value of ['https://quami719.github.io.evil.test/personal-garden/','https://quami719.github.io/other/','http://127.0.0.1:9999/'])assert.equal(allowedLumariURL(value,allowed),false);
+ const allowed=['https://quami719.github.io/lumari/','http://127.0.0.1:5173/'];assert.equal(allowedLumariURL(allowed[0],allowed),true);assert.equal(allowedLumariURL(allowed[0]+'?view=gallery',allowed),true);
+ for(const value of ['https://quami719.github.io.evil.test/lumari/','https://quami719.github.io/personal-garden/','http://127.0.0.1:9999/'])assert.equal(allowedLumariURL(value,allowed),false);
 });

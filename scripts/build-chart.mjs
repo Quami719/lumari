@@ -1,5 +1,5 @@
 import fs from 'node:fs/promises';import path from 'node:path';import {build} from 'esbuild';import sharp from 'sharp';
-const dev=process.argv.includes('--development'),allowed=dev?['http://127.0.0.1:5173/','http://127.0.0.1:5187/','https://quami719.github.io/personal-garden/']:['https://quami719.github.io/personal-garden/'];
+const dev=process.argv.includes('--development'),productionURL='https://quami719.github.io/lumari/',allowed=dev?['http://127.0.0.1:5173/','http://127.0.0.1:5187/',productionURL]:[productionURL];
 for(const platform of ['chromium','firefox','safari']){
  const out=path.resolve('extension/dist',platform);await fs.mkdir(out,{recursive:true});for(const name of await fs.readdir(out))if(/^sprout-\d+\.png$/.test(name))await fs.rm(path.join(out,name));
  for(const entry of ['background','content','options'])await build({entryPoints:[`extension/src/${entry}.js`],bundle:true,format:'iife',platform:'browser',target:'es2022',outfile:path.join(out,entry+'.js'),define:{LUMARI_URLS:JSON.stringify(allowed),NATIVE_CHART:JSON.stringify(platform==='safari')}});
